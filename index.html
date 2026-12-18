@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free File Converter</title>
+<meta name="description" content="Convert PDFs, photos, video, audio, spreadsheets and Word files for free. Everything happens on your own computer; nothing is uploaded.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#1D5BFF">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="card">
+  <header>
+    <div class="logo" aria-hidden="true">
+      <img src="icon-192.png" alt="" width="48" height="48">
+    </div>
+    <div>
+      <h1>Free File Converter</h1>
+      <p class="sub">Free. No ads. Your files never leave your computer.</p>
+    </div>
+  </header>
+
+  <section id="step-pick">
+    <label id="drop" class="drop" tabindex="0">
+      <input id="file" type="file" multiple hidden>
+      <svg viewBox="0 0 24 24" class="drop-icon" aria-hidden="true"><path d="M12 16V4m0 0l-4.5 4.5M12 4l4.5 4.5M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="drop-big">Drop files here</span>
+      <span class="drop-small">or <u>choose files</u></span>
+    </label>
+    <p class="hint">PDFs · iPhone photos (HEIC) · JPG · PNG · WebP · video · audio · Excel / CSV · Word</p>
+  </section>
+
+  <section id="step-convert" hidden>
+    <ul id="files" class="files"></ul>
+    <label class="field">
+      <span>Convert to</span>
+      <select id="target"></select>
+    </label>
+    <p id="note" class="note" hidden></p>
+    <label class="field" id="name-field">
+      <span>Save as</span>
+      <div class="name-row"><input id="outname" type="text" spellcheck="false"><span id="ext" class="ext"></span></div>
+    </label>
+    <button id="go" class="go">Convert</button>
+    <button id="reset" class="link">Start again</button>
+  </section>
+
+  <section id="step-work" hidden>
+    <div class="bar"><div id="bar-fill"></div></div>
+    <p id="status" class="status">Working…</p>
+  </section>
+
+  <section id="step-done" hidden>
+    <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <p class="done-big">Done</p>
+    <p id="done-msg" class="status"></p>
+    <button id="again" class="go">Convert another</button>
+  </section>
+
+  <p id="error" class="error" hidden></p>
+</main>
+<div id="install" class="install" hidden>
+  <button id="install-btn" class="install-btn">Install on this computer</button>
+  <p id="install-hint" class="install-hint"></p>
+</div>
+<footer><a href="https://instagram.com/fred.does.ai" target="_blank" rel="noopener">@fred.does.ai</a></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
